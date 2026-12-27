@@ -11,18 +11,18 @@
             color: #e4e4e7;
             font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
             background-image:
-                radial-gradient(800px circle at 50% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+                radial-gradient(900px circle at 50% -15%, rgba(16, 185, 129, 0.14), transparent 60%),
                 linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 48px 48px, 48px 48px;
+            background-size: 100% 100%, 56px 56px, 56px 56px;
         }
-        .card-glass {
-            background: rgba(13, 13, 18, 0.85);
+        .card {
+            background: rgba(12, 12, 16, 0.88);
             border: 1px solid rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(16px);
             transition: border-color 0.2s ease, transform 0.2s ease;
         }
-        .card-glass:hover {
+        .card:hover {
             border-color: rgba(16, 185, 129, 0.35);
         }
     </style>
@@ -32,15 +32,15 @@
     <header class="border-b border-white/10 bg-[#050507]/85 backdrop-blur-md sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center shadow-lg shadow-emerald-500/10">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
                 </div>
                 <span class="font-extrabold tracking-tight text-white text-lg">ZeroDPI</span>
                 <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-emerald-400 border border-emerald-500/20">v2.6.1</span>
             </div>
-            <nav class="hidden sm:flex items-center gap-7 text-xs font-semibold text-zinc-400">
+            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-zinc-400">
                 <a href="#ozellikler" class="hover:text-white transition">Özellikler</a>
-                <a href="#karsilastirma" class="hover:text-white transition">VPN vs ZeroDPI</a>
+                <a href="#kurulum" class="hover:text-white transition">Kurulum</a>
                 <a href="#fiyatlar" class="hover:text-white transition">Fiyatlar</a>
                 <a href="#sss" class="hover:text-white transition">SSS</a>
             </nav>
@@ -88,9 +88,9 @@
                 </div>
             </div>
 
-            <!-- Live Preview Card -->
+            <!-- Interactive Preview Card -->
             <div class="lg:col-span-5">
-                <div class="card-glass rounded-2xl p-5 shadow-2xl space-y-4 border-emerald-500/20">
+                <div class="card rounded-2xl p-5 shadow-2xl space-y-4 border-emerald-500/20">
                     <div class="flex items-center justify-between border-b border-white/10 pb-3">
                         <div class="flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -119,8 +119,8 @@
             </div>
         </section>
 
-        <!-- VPN vs ZeroDPI Comparison -->
-        <section id="karsilastirma" class="card-glass rounded-2xl p-6 sm:p-8 space-y-6">
+        <!-- Comparison -->
+        <section class="card rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 class="text-xl font-bold text-white">Klasik VPN vs ZeroDPI</h2>
@@ -147,17 +147,42 @@
                 <p class="text-xs sm:text-sm text-zinc-400">Standart VPN'lerin aksine oyun pingini yükseltmez, indirme hızını düşürmez.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div class="card-glass rounded-2xl p-6 space-y-2.5">
+                <div class="card rounded-2xl p-6 space-y-2.5">
                     <div class="text-emerald-400 font-bold text-sm">⚡ Saf TCP + TTL=6</div>
                     <p class="text-xs text-zinc-400 leading-relaxed">Discord ses odalarında takılma ve geç bağlanma yapmadan TTNet, Superonline ve TurkNet DPI engellerini aşar.</p>
                 </div>
-                <div class="card-glass rounded-2xl p-6 space-y-2.5">
+                <div class="card rounded-2xl p-6 space-y-2.5">
                     <div class="text-emerald-400 font-bold text-sm">🛡️ Çoklu DoH Koruması</div>
                     <p class="text-xs text-zinc-400 leading-relaxed">Cloudflare, Google ve Quad9 şifreli DNS desteği ile İSS DNS yönlendirmesini ve zehirlenmesini otomatik engeller.</p>
                 </div>
-                <div class="card-glass rounded-2xl p-6 space-y-2.5">
+                <div class="card rounded-2xl p-6 space-y-2.5">
                     <div class="text-emerald-400 font-bold text-sm">🔄 Otomatik Güncelleme</div>
                     <p class="text-xs text-zinc-400 leading-relaxed">Yeni sürüm veya İSS ayarı çıktığında uygulama arka planda kendini otomatik günceller.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3-Step Setup -->
+        <section id="kurulum" class="space-y-8">
+            <div class="text-center space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">3 Adımda Kurulum</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Kurulum gerektirmez, tek dosyayla 30 saniyede aktif olur.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="card rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-mono text-emerald-400">ADIM 01</div>
+                    <div class="text-sm font-bold text-white">ZeroDPI.exe'yi İndir</div>
+                    <p class="text-xs text-zinc-400">Tek tıkla indirip yönetici olarak çalıştır.</p>
+                </div>
+                <div class="card rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-mono text-emerald-400">ADIM 02</div>
+                    <div class="text-sm font-bold text-white">VIP Anahtarını Gir</div>
+                    <p class="text-xs text-zinc-400">Discord (<b class="text-white">raiwxn</b>) üzerinden aldığın key'i yapıştır.</p>
+                </div>
+                <div class="card rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-mono text-emerald-400">ADIM 03</div>
+                    <div class="text-sm font-bold text-white">Korumayı Başlat</div>
+                    <p class="text-xs text-zinc-400">Discord ve oyunlara düşük pingle bağlan.</p>
                 </div>
             </div>
         </section>
@@ -169,7 +194,7 @@
                 <p class="text-xs sm:text-sm text-zinc-400">Satın almak veya deneme key'i istemek için Discord üzerinden <b class="text-white">raiwxn</b> ile iletişime geç.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="card-glass rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                <div class="card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
                     <div class="space-y-2">
                         <div class="text-sm font-bold text-zinc-300">1 Günlük Deneme</div>
                         <div class="text-3xl font-extrabold text-white">Ücretsiz</div>
@@ -184,7 +209,7 @@
                     </button>
                 </div>
 
-                <div class="card-glass rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                <div class="card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
                     <div class="space-y-2">
                         <div class="text-sm font-bold text-zinc-300">Aylık VIP</div>
                         <div class="text-3xl font-extrabold text-white">75 TL <span class="text-xs font-normal text-zinc-500">/ ay</span></div>
@@ -199,7 +224,7 @@
                     </button>
                 </div>
 
-                <div class="card-glass rounded-2xl p-6 space-y-5 flex flex-col justify-between border-emerald-500/40 relative">
+                <div class="card rounded-2xl p-6 space-y-5 flex flex-col justify-between border-emerald-500/40 relative">
                     <span class="absolute -top-2.5 right-5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">EN POPÜLER</span>
                     <div class="space-y-2">
                         <div class="text-sm font-bold text-emerald-400">Sınırsız VIP</div>
@@ -220,11 +245,11 @@
         <!-- FAQ -->
         <section id="sss" class="max-w-3xl mx-auto space-y-4">
             <h2 class="text-xl font-bold text-white text-center pb-2">Sıkça Sorulan Sorular</h2>
-            <div class="card-glass rounded-xl p-4 space-y-1">
+            <div class="card rounded-xl p-4 space-y-1">
                 <div class="text-xs font-bold text-white">Oyunlarda pingimi yükseltir mi?</div>
                 <p class="text-xs text-zinc-400">Hayır. VPN gibi trafiği uzak sunuculara yönlendirmez; sadece engelli bağlantılarda paket başlığını böler.</p>
             </div>
-            <div class="card-glass rounded-xl p-4 space-y-1">
+            <div class="card rounded-xl p-4 space-y-1">
                 <div class="text-xs font-bold text-white">Kurulum nasıl yapılır?</div>
                 <p class="text-xs text-zinc-400">İndirdiğin <code class="text-emerald-400">ZeroDPI.exe</code> dosyasını yönetici olarak çalıştır, Discord <code class="text-white">raiwxn</code> üzerinden aldığın VIP anahtarını gir ve Başlat'a bas.</p>
             </div>
