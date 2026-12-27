@@ -121,21 +121,26 @@
 
         <!-- Comparison -->
         <section class="card rounded-2xl p-6 sm:p-8 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-xl font-bold text-white">Klasik VPN vs ZeroDPI</h2>
-                    <p class="text-xs text-zinc-400">Aynı internette gerçek gecikme ve hız farkı</p>
+                    <p class="text-xs text-zinc-400">İnternet sağlayıcını seç, gerçek gecikme farkını gör</p>
                 </div>
-                <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 w-fit">Doğrudan Hat</span>
+                <div class="flex flex-wrap gap-1.5" id="ispTabs">
+                    <button onclick="selectIsp('TTNet', 8, 85)" class="isp-btn text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition">TTNet</button>
+                    <button onclick="selectIsp('Superonline', 11, 92)" class="isp-btn text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition">Superonline</button>
+                    <button onclick="selectIsp('TurkNet', 6, 74)" class="isp-btn text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition">TurkNet</button>
+                    <button onclick="selectIsp('Vodafone', 13, 98)" class="isp-btn text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition">Vodafone</button>
+                </div>
             </div>
             <div class="space-y-4">
                 <div class="space-y-1.5">
-                    <div class="flex justify-between text-xs"><span class="text-emerald-400 font-bold">ZeroDPI (Doğrudan Bağlantı)</span><span class="font-mono text-emerald-400">8 ms • %100 Hız</span></div>
-                    <div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width: 12%"></div></div>
+                    <div class="flex justify-between text-xs"><span class="text-emerald-400 font-bold" id="zeroLabel">ZeroDPI (TTNet Doğrudan Hat)</span><span class="font-mono text-emerald-400" id="zeroPing">8 ms • %100 Hız</span></div>
+                    <div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden"><div id="zeroBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 10%"></div></div>
                 </div>
                 <div class="space-y-1.5">
-                    <div class="flex justify-between text-xs"><span class="text-zinc-400">Standart VPN (Yurt Dışı Sunucu)</span><span class="font-mono text-rose-400">85 ms • %40 Hız Kaybı</span></div>
-                    <div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-rose-500/70 rounded-full" style="width: 78%"></div></div>
+                    <div class="flex justify-between text-xs"><span class="text-zinc-400">Standart VPN (Yurt Dışı Sunucu)</span><span class="font-mono text-rose-400" id="vpnPing">85 ms • %40 Hız Kaybı</span></div>
+                    <div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden"><div id="vpnBar" class="h-full bg-rose-500/70 rounded-full transition-all duration-500" style="width: 82%"></div></div>
                 </div>
             </div>
         </section>
@@ -272,6 +277,20 @@
                 const t = document.getElementById('toast');
                 t.classList.remove('opacity-0');
                 setTimeout(() => t.classList.add('opacity-0'), 2500);
+            });
+        }
+
+        function selectIsp(name, zMs, vMs) {
+            document.getElementById('zeroLabel').innerText = `ZeroDPI (${name} Doğrudan Hat)`;
+            document.getElementById('zeroPing').innerText = `${zMs} ms • %100 Hız`;
+            document.getElementById('vpnPing').innerText = `${vMs} ms • %40 Hız Kaybı`;
+            document.getElementById('zeroBar').style.width = `${Math.max(8, zMs)}%`;
+            document.getElementById('vpnBar').style.width = `${Math.min(96, vMs)}%`;
+            document.querySelectorAll('.isp-btn').forEach(b => {
+                const active = b.innerText === name;
+                b.className = active
+                    ? 'isp-btn text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition'
+                    : 'isp-btn text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white/5 text-zinc-400 hover:text-white transition';
             });
         }
     </script>
