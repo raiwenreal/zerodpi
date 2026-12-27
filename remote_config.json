@@ -1,9 +1,9 @@
 {
   "dpi_mode": "--wf-tcp=80,443 --filter-tcp=443 --dpi-desync=fake,multisplit --dpi-desync-split-pos=1,midsld --dpi-desync-repeats=6 --dpi-desync-fooling=md5sig --dpi-desync-ttl=6 --dpi-desync-fake-tls=files\\tls_clienthello_www_google_com.bin --new --filter-tcp=80 --dpi-desync=fake,multisplit --dpi-desync-split-pos=1,midsld --dpi-desync-fooling=md5sig --dpi-desync-ttl=6",
   "announcement": "ZeroDPI aktif koruma devrede.",
-  "latest_version": "2.6.1",
+  "latest_version": "2.6.2",
   "download_url": "https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe",
-  "release_notes": "ZeroDPI v2.6.1: Yeni ZeroDPI markasi ve kalici GitHub otomatik guncelleme destegi.",
+  "release_notes": "ZeroDPI v2.6.2: ZDP- lisans formati destegi ve lisans ekrani guncellemesi.",
   "webhook_url": "https://ptb.discord.com/api/webhooks/1567281047727509555/Jj6yxdVa-zHDX2eVxHwIz1YAShOF-ezy8XzRZyZcxO0fwB7jCx7o-7pTx5cirImrmiQB",
   "vip_required": true,
   "vip_keys": [
