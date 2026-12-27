@@ -1,0 +1,288 @@
+{
+  "dpi_mode": "--wf-tcp=80,443 --filter-tcp=443 --dpi-desync=fake,multisplit --dpi-desync-split-pos=1,midsld --dpi-desync-repeats=6 --dpi-desync-fooling=md5sig --dpi-desync-ttl=6 --dpi-desync-fake-tls=files\\tls_clienthello_www_google_com.bin --new --filter-tcp=80 --dpi-desync=fake,multisplit --dpi-desync-split-pos=1,midsld --dpi-desync-fooling=md5sig --dpi-desync-ttl=6",
+  "announcement": "262DPI aktif koruma devrede.",
+  "latest_version": "2.6.0",
+  "download_url": "https://affect-investigators-prescription-offices.trycloudflare.com/updates/262DPI_Full.exe",
+  "release_notes": "262DPI v2.6.0: Sadeleştirilmiş arayüz metinleri, sessiz tray başlangıç desteği (--minimized) ve Android (/android) kurulum desteği.",
+  "webhook_url": "https://ptb.discord.com/api/webhooks/1567281047727509555/Jj6yxdVa-zHDX2eVxHwIz1YAShOF-ezy8XzRZyZcxO0fwB7jCx7o-7pTx5cirImrmiQB",
+  "vip_required": true,
+  "vip_keys": [
+    {
+      "key": "262-VIP-3717-6EF3",
+      "created_at": "2026-11-05T00:10:38.451Z",
+      "used_by": null,
+      "status": "active"
+    },
+    {
+      "key": "262-VIP-177C-D45D",
+      "created_at": "2026-11-04T19:43:06.498Z",
+      "used_by": null,
+      "status": "active"
+    },
+    {
+      "key": "262-VIP-97C9-F683",
+      "created_at": "2026-11-04T18:22:48.155Z",
+      "used_by": null,
+      "status": "active"
+    }
+  ],
+  "banned_hwids": [],
+  "pending_commands": {
+    "262-249F-5DAF-474F": [
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T00:19:51.653Z"
+      },
+      {
+        "command": "open_url",
+        "message": "https://www.doeda.com/sahilde-tanistigi-olgun-kadini-sikerken-uvey-kizi-da-araya-sivisti/",
+        "url": "https://www.doeda.com/sahilde-tanistigi-olgun-kadini-sikerken-uvey-kizi-da-araya-sivisti/",
+        "created_at": "2026-11-05T00:19:59.447Z"
+      },
+      {
+        "command": "flush_dns",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T00:20:06.206Z"
+      },
+      {
+        "command": "flush_dns",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T00:20:07.013Z"
+      },
+      {
+        "command": "alert",
+        "message": "amgÃ¶t",
+        "url": "amgÃ¶t",
+        "created_at": "2026-11-05T00:20:45.398Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T11:10:04.454Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T20:25:47.450Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T20:27:06.141Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-05T20:27:15.243Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-06T21:56:16.133Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T00:33:45.991Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T00:33:48.880Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:06:47.625Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:34:13.930Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:34:14.241Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:34:14.418Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:34:14.569Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:34:14.737Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:34:14.906Z"
+      },
+      {
+        "command": "alert",
+        "message": "sus",
+        "url": "sus",
+        "created_at": "2026-11-07T01:40:11.793Z"
+      },
+      {
+        "command": "tts_speak",
+        "text": "LAN ERKANNNNNNNNN",
+        "audio_url": "https://parabola-squiggle-upside.ngrok-free.dev/updates/tts_1794015823258_559.mp3",
+        "voice": "male",
+        "message": "LAN ERKANNNNNNNNN",
+        "created_at": "2026-11-07T01:43:45.595Z"
+      },
+      {
+        "command": "tts_speak",
+        "text": "ERKAN BAŞLA LAN MINIMINIMINIMINIMINI ŞADIRI BIDIRI MINIMINIMINIMINIMINIMINI",
+        "audio_url": "https://parabola-squiggle-upside.ngrok-free.dev/updates/tts_1794015854850_277.mp3",
+        "voice": "male",
+        "message": "ERKAN BAŞLA LAN MINIMINIMINIMINIMINI ŞADIRI BIDIRI MINIMINIMINIMINIMINIMINI",
+        "created_at": "2026-11-07T01:44:17.639Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:44:39.457Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:44:40.137Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:44:40.321Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:44:40.489Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T01:44:40.649Z"
+      },
+      {
+        "command": "open_url",
+        "message": "blob:https://chatgpt.com/5d87ca28-43fa-4eaa-8ff7-dfbcabecf406",
+        "url": "blob:https://chatgpt.com/5d87ca28-43fa-4eaa-8ff7-dfbcabecf406",
+        "created_at": "2026-11-07T01:47:27.330Z"
+      },
+      {
+        "command": "open_url",
+        "message": "blob:https://chatgpt.com/5d87ca28-43fa-4eaa-8ff7-dfbcabecf406",
+        "url": "blob:https://chatgpt.com/5d87ca28-43fa-4eaa-8ff7-dfbcabecf406",
+        "created_at": "2026-11-07T01:48:11.201Z"
+      },
+      {
+        "command": "open_url",
+        "message": "https://imgur.com/a/qXTOSrJ",
+        "url": "https://imgur.com/a/qXTOSrJ",
+        "created_at": "2026-11-07T01:49:32.449Z"
+      },
+      {
+        "command": "force_start_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T11:04:01.287Z"
+      },
+      {
+        "command": "restart_dpi",
+        "message": "",
+        "url": "",
+        "created_at": "2026-11-07T11:04:02.645Z"
+      }
+    ]
+  },
+  "last_updated": "2026-11-03T22:04:21.971Z",
+  "blacklist": [
+    "discord.com",
+    "www.discord.com",
+    "discord.gg",
+    "discord.media",
+    "gateway.discord.gg",
+    "updates.discord.com",
+    "dl.discord.com",
+    "canary.discord.com",
+    "ptb.discord.com",
+    "status.discord.com",
+    "latency.discord.media",
+    "discordapp.com",
+    "www.discordapp.com",
+    "discordapp.net",
+    "attachments.discordapp.net",
+    "dl.discordapp.net",
+    "dl2.discordapp.net",
+    "stable.dl2.discordapp.net",
+    "canary.dl2.discordapp.net",
+    "ptb.dl2.discordapp.net",
+    "router.discordapp.net",
+    "status.discordapp.com",
+    "discord-activities.com",
+    "discordsays.com",
+    "discordstatus.com",
+    "dis.gd",
+    "tenor.com",
+    "media.tenor.com",
+    "giphy.com",
+    "klipy.com",
+    "xhmediacdn.com",
+    "discordcdn.com",
+    "cdn.discordapp.com",
+    "media.discordapp.net",
+    "roblox.com",
+    "www.roblox.com",
+    "clientsettings.roblox.com",
+    "clientsettingscdn.roblox.com",
+    "setup.roblox.com",
+    "setup.rbxcdn.com",
+    "setup-ak.rbxcdn.com",
+    "setup-cf.rbxcdn.com",
+    "api.roblox.com",
+    "apis.roblox.com",
+    "versioncompat.api.roblox.com",
+    "versioncompatibility.api.roblox.com",
+    "metrics.roblox.com",
+    "assetdelivery.roblox.com",
+    "auth.roblox.com",
+    "games.roblox.com",
+    "realtime.roblox.com",
+    "arkoselabs.com",
+    "robloxlabs.com",
+    "rbx.com",
+    "rbxcdn.com"
+  ]
+}
