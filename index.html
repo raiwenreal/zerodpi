@@ -3,124 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZeroDPI — VPN'siz Düşük Ping & Sansürsüz İnternet</title>
+    <title>ZeroDPI — Sıfır Gecikme, Sıfır Engel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
-            background-color: #050507;
+            background-color: #040406;
             color: #e4e4e7;
             font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
             background-image:
-                radial-gradient(900px circle at 50% -15%, rgba(16, 185, 129, 0.14), transparent 60%),
-                linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 100% 100%, 56px 56px, 56px 56px;
+                radial-gradient(1000px circle at 50% -20%, rgba(16, 185, 129, 0.16), transparent 55%),
+                radial-gradient(600px circle at 85% 20%, rgba(6, 182, 212, 0.08), transparent 50%);
         }
-        .card {
-            background: rgba(12, 12, 16, 0.88);
+        .bento {
+            background: linear-gradient(180deg, rgba(18, 18, 24, 0.9) 0%, rgba(10, 10, 14, 0.95) 100%);
             border: 1px solid rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(16px);
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.25s ease, transform 0.25s ease;
         }
-        .card:hover {
+        .bento:hover {
             border-color: rgba(16, 185, 129, 0.35);
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.28);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500/30">
-    <!-- Navbar -->
-    <header class="border-b border-white/10 bg-[#050507]/85 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+    <!-- Floating Navbar -->
+    <header class="sticky top-3 z-50 px-4">
+        <div class="max-w-5xl mx-auto h-14 px-5 rounded-2xl bg-[#0b0b10]/85 border border-white/10 backdrop-blur-xl flex items-center justify-between shadow-2xl">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 </div>
-                <span class="font-extrabold tracking-tight text-white text-lg">ZeroDPI</span>
-                <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/5 text-emerald-400 border border-emerald-500/20">v2.6.1</span>
+                <span class="font-extrabold tracking-tight text-white text-base">ZeroDPI</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.6.1</span>
             </div>
-            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-zinc-400">
+            <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-400">
                 <a href="#ozellikler" class="hover:text-white transition">Özellikler</a>
-                <a href="#kurulum" class="hover:text-white transition">Kurulum</a>
+                <a href="#karsilastirma" class="hover:text-white transition">Hız Testi</a>
                 <a href="#fiyatlar" class="hover:text-white transition">Fiyatlar</a>
                 <a href="#sss" class="hover:text-white transition">SSS</a>
             </nav>
-            <div class="flex items-center gap-2.5">
-                <button onclick="copyDiscord()" class="hidden sm:inline-flex text-xs font-semibold px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 transition">
+            <div class="flex items-center gap-2">
+                <button onclick="copyDiscord()" class="hidden sm:inline-flex text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 transition">
                     Discord: raiwxn
                 </button>
                 <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe"
-                   class="text-xs font-bold px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg shadow-emerald-600/25">
-                    İndir (Windows)
+                   class="btn-primary text-xs font-bold px-4 py-1.5 rounded-lg text-white transition">
+                    İndir
                 </a>
             </div>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-5 py-16 space-y-24">
-        <!-- Hero -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-700/40 text-emerald-300 text-xs font-medium">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    VPN Yok • Hız Kaybı Yok • Çekirdek Seviyesi Bypass
+    <main class="max-w-5xl mx-auto px-5 pt-16 pb-20 space-y-24">
+        <!-- Centered Hero -->
+        <section class="text-center space-y-7 max-w-3xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                VPN Açmadan Discord, Roblox &amp; Sansürsüz İnternet
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08]">
+                Sıfır Gecikme.<br>
+                <span class="text-emerald-400">Sıfır Engel.</span>
+            </h1>
+            <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl mx-auto">
+                ZeroDPI trafiğini uzak VPN sunucularına göndermez. Doğrudan kendi internetin üzerinden çekirdek seviyesinde paket ayrıştırma ve şifreli DoH uygular.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe"
+                   class="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-xl text-white font-bold text-sm transition">
+                    Windows İçin İndir (v2.6.1)
+                </a>
+                <button onclick="copyDiscord()"
+                        class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition">
+                    VIP Anahtar Al — Discord: raiwxn
+                </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 pt-2 text-xs text-zinc-500">
+                <span>✓ 8 ms Discord Ses</span>
+                <span>✓ %0.0 Paket Kaybı</span>
+                <span>✓ Windows 10 &amp; 11</span>
+                <span>✓ Otomatik Güncelleme</span>
+            </div>
+        </section>
+
+        <!-- Bento Showcase -->
+        <section id="ozellikler" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Left Big Card: Live Terminal -->
+            <div class="md:col-span-7 bento rounded-2xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        <span class="text-xs font-mono text-zinc-400 ml-2">zerodpi-engine.log</span>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">CANLI</span>
                 </div>
-                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
-                    Oyun ve Ses İçin<br>
-                    <span class="text-emerald-400">Sıfır Gecikmeli</span> İnternet
-                </h1>
-                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl">
-                    ZeroDPI, bağlantını yabancı VPN sunucularından dolaştırmaz. Doğrudan kendi internetin üzerinden paket ayrıştırma ve şifreli DoH DNS uygulayarak Discord, Roblox ve engelli tüm sitelere kendi hızınla bağlanmanı sağlar.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
-                    <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe"
-                       class="w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-lg shadow-emerald-600/25">
-                        Windows İçin İndir (v2.6.1)
-                    </a>
-                    <button onclick="copyDiscord()"
-                            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-sm transition">
-                        Lisans Al — Discord: raiwxn
-                    </button>
-                </div>
-                <div class="flex flex-wrap items-center gap-5 pt-2 text-xs text-zinc-400">
-                    <span>✓ Windows 10 / 11</span>
-                    <span>✓ TTNet / Superonline / TurkNet</span>
-                    <span>✓ Otomatik Güncelleme</span>
+                <div class="bg-black/60 border border-white/5 rounded-xl p-4 font-mono text-[11.5px] space-y-1.5 text-zinc-300">
+                    <div><span class="text-zinc-500">[04:12:01]</span> <span class="text-emerald-400">[OK]</span> WinDivert64 çekirdek sürücüsü yüklendi</div>
+                    <div><span class="text-zinc-500">[04:12:01]</span> <span class="text-emerald-400">[DNS]</span> 127.0.0.1 DoH aktif (1.1.1.1 + 9.9.9.9)</div>
+                    <div><span class="text-zinc-500">[04:12:02]</span> <span class="text-cyan-400">[DPI]</span> Saf TCP + TTL=6 + Fake TLS devrede</div>
+                    <div><span class="text-zinc-500">[04:12:02]</span> <span class="text-emerald-400">[PING]</span> Discord: <b class="text-white">8 ms</b> | Roblox: <b class="text-white">16 ms</b></div>
                 </div>
             </div>
 
-            <!-- Interactive Preview Card -->
-            <div class="lg:col-span-5">
-                <div class="card rounded-2xl p-5 shadow-2xl space-y-4 border-emerald-500/20">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <span class="text-xs font-bold text-white">ZeroDPI Control Center</span>
-                        </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">AKTİF</span>
+            <!-- Right Card: Stats -->
+            <div class="md:col-span-5 bento rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                <div>
+                    <div class="text-xs font-semibold text-emerald-400">Gerçek Zamanlı Performans</div>
+                    <div class="text-2xl font-extrabold text-white mt-1">Kendi İnternet Hızın</div>
+                    <p class="text-xs text-zinc-400 mt-1">İndirme hızın düşmez, yayın/oyun pingin artmaz.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-black/50 border border-white/5 rounded-xl p-3">
+                        <div class="text-[11px] text-zinc-400">Discord</div>
+                        <div class="text-xl font-extrabold text-white">8 <span class="text-xs text-emerald-400">ms</span></div>
                     </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-black/50 border border-white/5 rounded-xl p-3.5">
-                            <div class="text-[11px] text-zinc-400">Discord Ses</div>
-                            <div class="text-2xl font-extrabold text-white mt-1">8 <span class="text-xs font-normal text-emerald-400">ms</span></div>
-                            <div class="text-[10px] text-emerald-400 mt-1">● Bağlantı Stabil</div>
-                        </div>
-                        <div class="bg-black/50 border border-white/5 rounded-xl p-3.5">
-                            <div class="text-[11px] text-zinc-400">Roblox / Oyun</div>
-                            <div class="text-2xl font-extrabold text-white mt-1">16 <span class="text-xs font-normal text-emerald-400">ms</span></div>
-                            <div class="text-[10px] text-emerald-400 mt-1">● %0.0 Paket Kaybı</div>
-                        </div>
-                    </div>
-                    <div class="bg-black/50 border border-white/5 rounded-xl p-3.5 space-y-2 font-mono text-[11px]">
-                        <div class="flex justify-between text-zinc-400"><span>Motor Modu:</span><span class="text-zinc-200">Saf TCP + TTL=6</span></div>
-                        <div class="flex justify-between text-zinc-400"><span>DNS Koruması:</span><span class="text-emerald-400">127.0.0.1 DoH (1.1.1.1 / 9.9.9.9)</span></div>
-                        <div class="flex justify-between text-zinc-400"><span>Sürücü:</span><span class="text-zinc-200">WinDivert x64</span></div>
+                    <div class="bg-black/50 border border-white/5 rounded-xl p-3">
+                        <div class="text-[11px] text-zinc-400">Hız Kaybı</div>
+                        <div class="text-xl font-extrabold text-emerald-400">%0</div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Comparison -->
-        <section class="card rounded-2xl p-6 sm:p-8 space-y-6">
+        <!-- Interactive ISP Comparison -->
+        <section id="karsilastirma" class="bento rounded-2xl p-6 sm:p-8 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-xl font-bold text-white">Klasik VPN vs ZeroDPI</h2>
@@ -145,61 +161,14 @@
             </div>
         </section>
 
-        <!-- Features -->
-        <section id="ozellikler" class="space-y-8">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Neden ZeroDPI?</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">Standart VPN'lerin aksine oyun pingini yükseltmez, indirme hızını düşürmez.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div class="card rounded-2xl p-6 space-y-2.5">
-                    <div class="text-emerald-400 font-bold text-sm">⚡ Saf TCP + TTL=6</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Discord ses odalarında takılma ve geç bağlanma yapmadan TTNet, Superonline ve TurkNet DPI engellerini aşar.</p>
-                </div>
-                <div class="card rounded-2xl p-6 space-y-2.5">
-                    <div class="text-emerald-400 font-bold text-sm">🛡️ Çoklu DoH Koruması</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Cloudflare, Google ve Quad9 şifreli DNS desteği ile İSS DNS yönlendirmesini ve zehirlenmesini otomatik engeller.</p>
-                </div>
-                <div class="card rounded-2xl p-6 space-y-2.5">
-                    <div class="text-emerald-400 font-bold text-sm">🔄 Otomatik Güncelleme</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Yeni sürüm veya İSS ayarı çıktığında uygulama arka planda kendini otomatik günceller.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3-Step Setup -->
-        <section id="kurulum" class="space-y-8">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">3 Adımda Kurulum</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">Kurulum gerektirmez, tek dosyayla 30 saniyede aktif olur.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div class="card rounded-2xl p-6 space-y-2">
-                    <div class="text-xs font-mono text-emerald-400">ADIM 01</div>
-                    <div class="text-sm font-bold text-white">ZeroDPI.exe'yi İndir</div>
-                    <p class="text-xs text-zinc-400">Tek tıkla indirip yönetici olarak çalıştır.</p>
-                </div>
-                <div class="card rounded-2xl p-6 space-y-2">
-                    <div class="text-xs font-mono text-emerald-400">ADIM 02</div>
-                    <div class="text-sm font-bold text-white">VIP Anahtarını Gir</div>
-                    <p class="text-xs text-zinc-400">Discord (<b class="text-white">raiwxn</b>) üzerinden aldığın key'i yapıştır.</p>
-                </div>
-                <div class="card rounded-2xl p-6 space-y-2">
-                    <div class="text-xs font-mono text-emerald-400">ADIM 03</div>
-                    <div class="text-sm font-bold text-white">Korumayı Başlat</div>
-                    <p class="text-xs text-zinc-400">Discord ve oyunlara düşük pingle bağlan.</p>
-                </div>
-            </div>
-        </section>
-
         <!-- Pricing -->
         <section id="fiyatlar" class="space-y-8">
             <div class="text-center space-y-2">
                 <h2 class="text-2xl sm:text-3xl font-bold text-white">VIP Lisans Paketleri</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">Satın almak veya deneme key'i istemek için Discord üzerinden <b class="text-white">raiwxn</b> ile iletişime geç.</p>
+                <p class="text-xs sm:text-sm text-zinc-400">Satın almak veya deneme key'i istemek için Discord: <b class="text-white">raiwxn</b></p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                <div class="bento rounded-2xl p-6 space-y-5 flex flex-col justify-between">
                     <div class="space-y-2">
                         <div class="text-sm font-bold text-zinc-300">1 Günlük Deneme</div>
                         <div class="text-3xl font-extrabold text-white">Ücretsiz</div>
@@ -214,7 +183,7 @@
                     </button>
                 </div>
 
-                <div class="card rounded-2xl p-6 space-y-5 flex flex-col justify-between">
+                <div class="bento rounded-2xl p-6 space-y-5 flex flex-col justify-between">
                     <div class="space-y-2">
                         <div class="text-sm font-bold text-zinc-300">Aylık VIP</div>
                         <div class="text-3xl font-extrabold text-white">75 TL <span class="text-xs font-normal text-zinc-500">/ ay</span></div>
@@ -229,7 +198,7 @@
                     </button>
                 </div>
 
-                <div class="card rounded-2xl p-6 space-y-5 flex flex-col justify-between border-emerald-500/40 relative">
+                <div class="bento rounded-2xl p-6 space-y-5 flex flex-col justify-between border-emerald-500/40 relative">
                     <span class="absolute -top-2.5 right-5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">EN POPÜLER</span>
                     <div class="space-y-2">
                         <div class="text-sm font-bold text-emerald-400">Sınırsız VIP</div>
@@ -237,10 +206,10 @@
                         <ul class="text-xs text-zinc-400 space-y-2 pt-3">
                             <li>✓ Tek seferlik ödeme, süre sınırı yok</li>
                             <li>✓ Tüm gelecek güncellemeler dahil</li>
-                            <li>✓ iOS & Android kurulum desteği</li>
+                            <li>✓ iOS &amp; Android kurulum desteği</li>
                         </ul>
                     </div>
-                    <button onclick="copyDiscord()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white transition shadow-lg shadow-emerald-600/20">
+                    <button onclick="copyDiscord()" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold text-white transition">
                         Discord'dan Al (raiwxn)
                     </button>
                 </div>
@@ -248,16 +217,16 @@
         </section>
 
         <!-- FAQ -->
-        <section id="sss" class="max-w-3xl mx-auto space-y-4">
+        <section id="sss" class="max-w-3xl mx-auto space-y-3">
             <h2 class="text-xl font-bold text-white text-center pb-2">Sıkça Sorulan Sorular</h2>
-            <div class="card rounded-xl p-4 space-y-1">
-                <div class="text-xs font-bold text-white">Oyunlarda pingimi yükseltir mi?</div>
-                <p class="text-xs text-zinc-400">Hayır. VPN gibi trafiği uzak sunuculara yönlendirmez; sadece engelli bağlantılarda paket başlığını böler.</p>
-            </div>
-            <div class="card rounded-xl p-4 space-y-1">
-                <div class="text-xs font-bold text-white">Kurulum nasıl yapılır?</div>
-                <p class="text-xs text-zinc-400">İndirdiğin <code class="text-emerald-400">ZeroDPI.exe</code> dosyasını yönetici olarak çalıştır, Discord <code class="text-white">raiwxn</code> üzerinden aldığın VIP anahtarını gir ve Başlat'a bas.</p>
-            </div>
+            <details class="bento rounded-xl p-4 cursor-pointer">
+                <summary class="text-xs font-bold text-white">Oyunlarda pingimi yükseltir mi?</summary>
+                <p class="text-xs text-zinc-400 mt-2">Hayır. VPN gibi trafiği uzak sunuculara yönlendirmez; sadece engelli bağlantılarda paket başlığını böler.</p>
+            </details>
+            <details class="bento rounded-xl p-4 cursor-pointer">
+                <summary class="text-xs font-bold text-white">Kurulum nasıl yapılır?</summary>
+                <p class="text-xs text-zinc-400 mt-2">İndirdiğin <code class="text-emerald-400">ZeroDPI.exe</code> dosyasını yönetici olarak çalıştır, Discord <code class="text-white">raiwxn</code> üzerinden aldığın VIP anahtarını gir ve Başlat'a bas.</p>
+            </details>
         </section>
     </main>
 
@@ -296,4 +265,3 @@
     </script>
 </body>
 </html>
-
