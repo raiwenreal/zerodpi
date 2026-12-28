@@ -193,66 +193,70 @@
             </div>
         </section>
 
-        <!-- 4. FİYATLANDIRMA -->
-        <section id="fiyatlandirma" class="space-y-10">
-            <div class="text-center space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Fiyatlandırma Planları</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">Satın almak veya 24 saatlik deneme başlatmak için Discord sunucumuza katılın.</p>
+        <!-- 4. FİYATLANDIRMA (3-CARD PREMIUM LAYOUT) -->
+        <section id="fiyatlandirma" class="space-y-12">
+            <div class="text-center space-y-3">
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white">ZERODPI PREMIUM PLANS</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">Choose your plan and unlock the full ZERODPI experience.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                    <div class="space-y-2">
-                        <div class="text-xs font-bold text-purple-300">24 Saat Deneme</div>
-                        <div class="text-3xl font-extrabold text-white">Ücretsiz</div>
-                        <p class="text-xs text-zinc-400">Discord `🧪・trial-store` üzerinden tek tıkla başlatın.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <!-- 1. STARTER -->
+                <div class="glass rounded-2xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="text-xs font-mono tracking-widest text-purple-300 uppercase">1. Starter</div>
+                        <div class="space-y-2 border-b border-white/10 pb-4">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm font-semibold text-zinc-300">24 Saat Deneme</span>
+                                <span class="text-xl font-extrabold text-white">Ücretsiz</span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm font-semibold text-zinc-300">7 Gün Erişim</span>
+                                <span class="text-2xl font-extrabold text-white">50 TL</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400 leading-relaxed">ZERODPI'yi test etmek veya kısa süreli tam erişim sağlamak için başlangıç paketi.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Deneme Başlat</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-3 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
 
-                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                    <div class="space-y-2">
-                        <div class="text-xs font-bold text-zinc-300">7 Günlük Plan</div>
-                        <div class="text-3xl font-extrabold text-white">50 TL</div>
-                        <p class="text-xs text-zinc-400">7 gün tam erişim + teknik destek.</p>
+                <!-- 2. PREMIUM (CENTER HIGHLIGHTED) -->
+                <div class="glass rounded-2xl p-7 flex flex-col justify-between space-y-6 border-purple-400/70 relative" style="box-shadow: 0 0 45px rgba(168, 85, 247, 0.28);">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-[10px] font-bold px-3 py-0.5 rounded-full bg-purple-600 text-white tracking-wider">EN POPÜLER</span>
+                    <div class="space-y-4">
+                        <div class="text-xs font-mono tracking-widest text-purple-300 uppercase">2. Premium</div>
+                        <div class="space-y-2 border-b border-purple-500/25 pb-4">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm font-semibold text-zinc-200">30 Gün Erişim</span>
+                                <span class="text-2xl font-extrabold text-white">150 TL</span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm font-semibold text-zinc-200">90 Gün Erişim</span>
+                                <span class="text-2xl font-extrabold text-purple-300">250 TL</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-300 leading-relaxed">Aylık ve 3 aylık kesintisiz erişim, otomatik güncellemeler ve öncelikli Discord desteği.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-3 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
 
-                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5 border-purple-500/40">
-                    <div class="space-y-2">
-                        <div class="text-xs font-bold text-purple-300">30 Günlük Plan</div>
-                        <div class="text-3xl font-extrabold text-white">150 TL</div>
-                        <p class="text-xs text-zinc-400">30 gün tam erişim + otomatik güncellemeler.</p>
+                <!-- 3. LIFETIME -->
+                <div class="glass rounded-2xl p-7 flex flex-col justify-between space-y-6 relative">
+                    <span class="absolute -top-3 right-5 text-[10px] font-bold px-3 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-500/50 tracking-wider">PREMIUM</span>
+                    <div class="space-y-4">
+                        <div class="text-xs font-mono tracking-widest text-purple-300 uppercase">3. Lifetime</div>
+                        <div class="space-y-2 border-b border-white/10 pb-4">
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm font-semibold text-zinc-300">365 Gün Erişim</span>
+                                <span class="text-2xl font-extrabold text-white">350 TL</span>
+                            </div>
+                            <div class="flex items-baseline justify-between">
+                                <span class="text-sm font-semibold text-zinc-300">Lifetime (Sınırsız)</span>
+                                <span class="text-2xl font-extrabold text-purple-300">450 TL</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-zinc-400 leading-relaxed">Yıllık veya tek seferlik ömür boyu lisans ile tüm gelecek güncellemeler dahil.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
-                </div>
-
-                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                    <div class="space-y-2">
-                        <div class="text-xs font-bold text-zinc-300">90 Günlük Plan</div>
-                        <div class="text-3xl font-extrabold text-white">250 TL</div>
-                        <p class="text-xs text-zinc-400">90 gün kesintisiz erişim + öncelikli destek.</p>
-                    </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
-                </div>
-
-                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
-                    <div class="space-y-2">
-                        <div class="text-xs font-bold text-zinc-300">365 Günlük Plan</div>
-                        <div class="text-3xl font-extrabold text-white">350 TL</div>
-                        <p class="text-xs text-zinc-400">1 yıl tam erişim + tüm güncellemeler.</p>
-                    </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
-                </div>
-
-                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5 border-purple-400/60 relative">
-                    <span class="absolute -top-2.5 right-4 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-purple-600 text-white">ÖMÜR BOYU</span>
-                    <div class="space-y-2">
-                        <div class="text-xs font-bold text-purple-300">Lifetime Plan</div>
-                        <div class="text-3xl font-extrabold text-white">450 TL</div>
-                        <p class="text-xs text-zinc-400">Tek seferlik ödeme, süre sınırı yok.</p>
-                    </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-3 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
             </div>
         </section>
