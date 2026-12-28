@@ -53,6 +53,10 @@
             transform: perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(-4px);
             box-shadow: 0 30px 70px rgba(147, 51, 234, 0.28);
         }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .hero-3d { transform: none !important; }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-500/30 relative overflow-x-hidden">
