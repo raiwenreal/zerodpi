@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZERODPI — Windows DPI & Ağ Optimizasyon Yazılımı</title>
-    <meta name="description" content="ZERODPI, Windows için geliştirilmiş yüksek performanslı DPI bypass ve şifreli DNS optimizasyon yazılımıdır.">
+    <title>ZERODPI — Windows DPI &amp; Ağ Optimizasyon Yazılımı</title>
+    <meta name="description" content="ZERODPI, Windows 10 ve 11 için geliştirilmiş çekirdek seviyesinde DPI bypass ve şifreli DoH DNS optimizasyon yazılımıdır.">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -33,10 +33,17 @@
         .btn-neon {
             background: linear-gradient(135deg, #9333ea 0%, #6d28d9 100%);
             box-shadow: 0 8px 28px rgba(147, 51, 234, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
         .btn-neon:hover {
             background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+            transform: translateY(-1px);
         }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { animation: fadeUp 0.6s ease forwards; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-500/30">
@@ -46,15 +53,15 @@
             <a href="#" class="flex items-center gap-3">
                 <img src="assets/logo.jpg" alt="ZERODPI Logo" class="w-8 h-8 rounded-lg border border-purple-500/40 object-cover">
                 <span class="font-extrabold tracking-tight text-white text-lg">ZERODPI</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">v2.6.1</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30">v2.6.2</span>
             </a>
 
-            <nav class="hidden md:flex items-center gap-7 text-xs font-semibold text-zinc-400">
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-400">
                 <a href="#ozellikler" class="hover:text-purple-300 transition">Özellikler</a>
+                <a href="#nasil-calisir" class="hover:text-purple-300 transition">Nasıl Çalışır</a>
                 <a href="#fiyatlandirma" class="hover:text-purple-300 transition">Fiyatlandırma</a>
                 <a href="#indir" class="hover:text-purple-300 transition">İndirme</a>
                 <a href="#destek" class="hover:text-purple-300 transition">Destek</a>
-                <a href="#hakkimizda" class="hover:text-purple-300 transition">Hakkımızda</a>
             </nav>
 
             <div class="flex items-center gap-2.5">
@@ -63,7 +70,7 @@
                     Discord'a Katıl
                 </a>
                 <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe"
-                   class="btn-neon text-xs font-bold px-4 py-2 rounded-xl text-white transition">
+                   class="btn-neon text-xs font-bold px-4 py-2 rounded-xl text-white">
                     Hemen İndir
                 </a>
                 <button onclick="document.getElementById('mobileMenu').classList.toggle('hidden')" class="md:hidden p-2 rounded-lg bg-white/5 border border-white/10 text-zinc-300" aria-label="Menü">
@@ -71,74 +78,57 @@
                 </button>
             </div>
         </div>
-        <!-- Mobile Menu -->
         <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 p-4 rounded-2xl bg-[#0b0a12]/95 border border-purple-500/20 space-y-3 text-xs font-semibold text-zinc-300">
             <a href="#ozellikler" class="block hover:text-purple-300">Özellikler</a>
+            <a href="#nasil-calisir" class="block hover:text-purple-300">Nasıl Çalışır</a>
             <a href="#fiyatlandirma" class="block hover:text-purple-300">Fiyatlandırma</a>
             <a href="#indir" class="block hover:text-purple-300">İndirme</a>
             <a href="#destek" class="block hover:text-purple-300">Destek</a>
-            <a href="#hakkimizda" class="block hover:text-purple-300">Hakkımızda</a>
             <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="block text-purple-400">Discord'a Katıl</a>
         </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-5 pt-16 pb-24 space-y-28">
         <!-- 1. HERO -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-6">
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+            <div class="lg:col-span-6 space-y-6">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/35 text-purple-300 text-xs font-medium">
                     <span class="w-2 h-2 rounded-full bg-purple-400 animate-ping"></span>
-                    Windows 10 &amp; 11 • Çekirdek Seviyesi DPI &amp; DoH Koruması
+                    Windows 10 &amp; 11 • Çekirdek Seviyesi DPI &amp; DoH
                 </div>
                 <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-white leading-[1.08]">
                     Sıfır Gecikme.<br>
                     <span class="text-purple-400">Sıfır Engel.</span>
                 </h1>
                 <p class="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl">
-                    ZERODPI, trafiğinizi uzak VPN sunucularından dolaştırmadan doğrudan kendi internetiniz üzerinden paket ayrıştırma ve şifreli DoH DNS uygular.
+                    ZERODPI, bağlantınızı uzak VPN sunucularından dolaştırmaz. Doğrudan kendi internetiniz üzerinden paket ayrıştırma ve şifreli DoH DNS uygular.
                 </p>
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe"
-                       class="btn-neon px-6 py-3.5 rounded-xl text-white font-bold text-sm transition">
-                        Hemen İndir (v2.6.1)
+                       class="btn-neon px-6 py-3.5 rounded-xl text-white font-bold text-sm">
+                        Hemen İndir (v2.6.2)
                     </a>
                     <a href="#fiyatlandirma"
                        class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-purple-500/15 border border-purple-500/30 text-white font-semibold text-sm transition">
-                        Satın Al
+                        Fiyatları İncele
                     </a>
                     <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener"
                        class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-semibold text-sm transition">
-                        Discord'a Katıl
+                        Discord
                     </a>
                 </div>
+                <p class="text-[11px] text-zinc-500">
+                    * Gecikme değerleri kullanıcının yerel ağına, İSS altyapısına ve sunucu mesafesine bağlı olarak değişiklik gösterir.
+                </p>
             </div>
 
-            <!-- Product UI Showcase -->
-            <div class="lg:col-span-5">
-                <div class="glass rounded-2xl p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                        <div class="flex items-center gap-2.5">
-                            <img src="assets/logo.jpg" alt="ZERODPI" class="w-6 h-6 rounded-md border border-purple-500/40">
-                            <span class="text-xs font-bold text-white">ZeroDPI Control Center</span>
-                        </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">DPI AKTİF</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div class="bg-black/50 border border-white/5 rounded-xl p-3.5">
-                            <div class="text-[11px] text-zinc-400">Discord Ses</div>
-                            <div class="text-2xl font-extrabold text-white mt-1">8 <span class="text-xs font-normal text-purple-400">ms</span></div>
-                            <div class="text-[10px] text-emerald-400 mt-1">● Bağlantı Stabil</div>
-                        </div>
-                        <div class="bg-black/50 border border-white/5 rounded-xl p-3.5">
-                            <div class="text-[11px] text-zinc-400">Oyun / Roblox</div>
-                            <div class="text-2xl font-extrabold text-white mt-1">16 <span class="text-xs font-normal text-purple-400">ms</span></div>
-                            <div class="text-[10px] text-emerald-400 mt-1">● %0.0 Paket Kaybı</div>
-                        </div>
-                    </div>
-                    <div class="bg-black/50 border border-white/5 rounded-xl p-3.5 space-y-2 font-mono text-[11px]">
-                        <div class="flex justify-between text-zinc-400"><span>Motor Modu:</span><span class="text-zinc-200">Saf TCP + TTL=6</span></div>
-                        <div class="flex justify-between text-zinc-400"><span>DNS Koruması:</span><span class="text-purple-300">127.0.0.1 DoH (1.1.1.1 / 9.9.9.9)</span></div>
-                        <div class="flex justify-between text-zinc-400"><span>Sürücü:</span><span class="text-zinc-200">WinDivert x64</span></div>
+            <!-- Real App Screenshot -->
+            <div class="lg:col-span-6">
+                <div class="glass rounded-2xl p-3 border-purple-500/30">
+                    <img src="assets/app-preview.jpg" alt="ZERODPI Gerçek Uygulama Arayüzü" class="w-full rounded-xl border border-white/10 object-cover">
+                    <div class="flex items-center justify-between px-2 pt-2.5 text-[11px] text-zinc-400">
+                        <span>ZeroDPI Control Center — Gerçek Masaüstü Arayüzü</span>
+                        <span class="text-purple-400 font-mono">WinDivert x64</span>
                     </div>
                 </div>
             </div>
@@ -148,12 +138,12 @@
         <section id="ozellikler" class="space-y-10">
             <div class="text-center space-y-2">
                 <h2 class="text-2xl sm:text-3xl font-bold text-white">Özellikler</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">ZERODPI'nin gerçek altyapısında bulunan temel özellikler</p>
+                <p class="text-xs sm:text-sm text-zinc-400">ZERODPI'nin gerçek altyapısında yer alan temel özellikler</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="glass rounded-2xl p-6 space-y-2">
                     <div class="text-purple-400 font-bold text-sm">🎨 Modern Kullanıcı Arayüzü</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Karanlık tema, canlı gecikme göstergeleri ve sistem tepsisi (tray) kontrolü ile sade masaüstü deneyimi.</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Karanlık tema, canlı gecikme ölçümü ve sistem tepsisi (tray) kontrolü.</p>
                 </div>
                 <div class="glass rounded-2xl p-6 space-y-2">
                     <div class="text-purple-400 font-bold text-sm">⚡ Kolay Kullanım</div>
@@ -165,126 +155,149 @@
                 </div>
                 <div class="glass rounded-2xl p-6 space-y-2">
                     <div class="text-purple-400 font-bold text-sm">🔄 Yazılım Güncellemeleri</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">GitHub Releases üzerinden otomatik sürüm kontrolü ve tek tıkla güncelleme desteği.</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Otomatik sürüm kontrolü ve yeni sürümlerde arka planda güncelleme desteği.</p>
                 </div>
                 <div class="glass rounded-2xl p-6 space-y-2">
                     <div class="text-purple-400 font-bold text-sm">🎫 Teknik Destek</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Resmi Discord sunucumuzda 5 kategorili ticket sistemi üzerinden doğrudan ekip desteği.</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Resmi Discord sunucumuzdaki ticket sistemi üzerinden doğrudan ekip desteği.</p>
                 </div>
                 <div class="glass rounded-2xl p-6 space-y-2">
                     <div class="text-purple-400 font-bold text-sm">💻 Sistem Uyumluluğu</div>
-                    <p class="text-xs text-zinc-400 leading-relaxed">Windows 10 ve Windows 11 (x64) sistemlerde TTNet, Superonline ve TurkNet ile uyumlu çalışma.</p>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Windows 10 ve Windows 11 (64-bit) sistemlerde TTNet, Superonline ve TurkNet ile uyumlu.</p>
                 </div>
             </div>
         </section>
 
-        <!-- 3. FİYATLANDIRMA -->
+        <!-- 3. NASIL ÇALIŞIR -->
+        <section id="nasil-calisir" class="space-y-10">
+            <div class="text-center space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Nasıl Çalışır?</h2>
+                <p class="text-xs sm:text-sm text-zinc-400">VPN kullanmadan doğrudan bağlantınızı optimize eder</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="glass rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-mono text-purple-400">01 • YEREL DoH DNS</div>
+                    <div class="text-sm font-bold text-white">Şifreli DNS Çözümleme</div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Yerel `127.0.0.1` DNS proxy'si üzerinden Cloudflare, Google ve Quad9 DoH sunucularını kullanır.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-mono text-purple-400">02 • PAKET AYRIŞTIRMA</div>
+                    <div class="text-sm font-bold text-white">Saf TCP + TTL=6</div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">WinDivert çekirdek sürücüsüyle yalnızca engelli TLS/HTTP paket başlıklarını böler, oyun/ses paketlerini yavaşlatmaz.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 space-y-2">
+                    <div class="text-xs font-mono text-purple-400">03 • LİSANS DOĞRULAMA</div>
+                    <div class="text-sm font-bold text-white">Güvenli Sunucu Kontrolü</div>
+                    <p class="text-xs text-zinc-400 leading-relaxed">Her `ZDP-` anahtarı sunucu tarafında doğrulanır ve cihaz HWID'sine kilitlenir.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FİYATLANDIRMA -->
         <section id="fiyatlandirma" class="space-y-10">
             <div class="text-center space-y-2">
                 <h2 class="text-2xl sm:text-3xl font-bold text-white">Fiyatlandırma Planları</h2>
-                <p class="text-xs sm:text-sm text-zinc-400">Satın almak için Discord sunucumuzdan <b class="text-purple-300">🎫・support</b> üzerinden ticket açabilirsiniz.</p>
+                <p class="text-xs sm:text-sm text-zinc-400">Satın almak veya 24 saatlik deneme başlatmak için Discord sunucumuza katılın.</p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                    <div class="space-y-1.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold text-purple-300">24 Saat Deneme</div>
+                        <div class="text-3xl font-extrabold text-white">Ücretsiz</div>
+                        <p class="text-xs text-zinc-400">Discord `🧪・trial-store` üzerinden tek tıkla başlatın.</p>
+                    </div>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Deneme Başlat</a>
+                </div>
+
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
                         <div class="text-xs font-bold text-zinc-300">7 Günlük Plan</div>
-                        <div class="text-2xl font-extrabold text-white">50 TL</div>
-                        <div class="text-[11px] text-purple-300">7 Gün Erişim</div>
-                        <p class="text-[11px] text-zinc-400 pt-2">✓ Tüm DPI modları<br>✓ Otomatik güncelleme</p>
+                        <div class="text-3xl font-extrabold text-white">50 TL</div>
+                        <p class="text-xs text-zinc-400">7 gün tam erişim + teknik destek.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2 rounded-xl text-xs font-bold text-white transition">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
 
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between space-y-4 border-purple-500/40">
-                    <div class="space-y-1.5">
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5 border-purple-500/40">
+                    <div class="space-y-2">
                         <div class="text-xs font-bold text-purple-300">30 Günlük Plan</div>
-                        <div class="text-2xl font-extrabold text-white">150 TL</div>
-                        <div class="text-[11px] text-purple-300">30 Gün Erişim</div>
-                        <p class="text-[11px] text-zinc-400 pt-2">✓ Tüm DPI modları<br>✓ Discord destek<br>✓ Otomatik güncelleme</p>
+                        <div class="text-3xl font-extrabold text-white">150 TL</div>
+                        <p class="text-xs text-zinc-400">30 gün tam erişim + otomatik güncellemeler.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2 rounded-xl text-xs font-bold text-white transition">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
 
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                    <div class="space-y-1.5">
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
                         <div class="text-xs font-bold text-zinc-300">90 Günlük Plan</div>
-                        <div class="text-2xl font-extrabold text-white">250 TL</div>
-                        <div class="text-[11px] text-purple-300">90 Gün Erişim</div>
-                        <p class="text-[11px] text-zinc-400 pt-2">✓ Tüm DPI modları<br>✓ Öncelikli destek</p>
+                        <div class="text-3xl font-extrabold text-white">250 TL</div>
+                        <p class="text-xs text-zinc-400">90 gün kesintisiz erişim + öncelikli destek.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2 rounded-xl text-xs font-bold text-white transition">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
 
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between space-y-4">
-                    <div class="space-y-1.5">
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2">
                         <div class="text-xs font-bold text-zinc-300">365 Günlük Plan</div>
-                        <div class="text-2xl font-extrabold text-white">350 TL</div>
-                        <div class="text-[11px] text-purple-300">365 Gün Erişim</div>
-                        <p class="text-[11px] text-zinc-400 pt-2">✓ Tüm DPI modları<br>✓ Yıllık kesintisiz erişim</p>
+                        <div class="text-3xl font-extrabold text-white">350 TL</div>
+                        <p class="text-xs text-zinc-400">1 yıl tam erişim + tüm güncellemeler.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2 rounded-xl text-xs font-bold text-white transition">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
 
-                <div class="glass rounded-2xl p-5 flex flex-col justify-between space-y-4 border-purple-400/50 relative">
+                <div class="glass rounded-2xl p-6 flex flex-col justify-between space-y-5 border-purple-400/60 relative">
                     <span class="absolute -top-2.5 right-4 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-purple-600 text-white">ÖMÜR BOYU</span>
-                    <div class="space-y-1.5">
+                    <div class="space-y-2">
                         <div class="text-xs font-bold text-purple-300">Lifetime Plan</div>
-                        <div class="text-2xl font-extrabold text-white">450 TL</div>
-                        <div class="text-[11px] text-purple-300">Sınırsız Erişim</div>
-                        <p class="text-[11px] text-zinc-400 pt-2">✓ Tek seferlik ödeme<br>✓ Tüm güncellemeler dahil</p>
+                        <div class="text-3xl font-extrabold text-white">450 TL</div>
+                        <p class="text-xs text-zinc-400">Tek seferlik ödeme, süre sınırı yok.</p>
                     </div>
-                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2 rounded-xl text-xs font-bold text-white transition">Satın Al</a>
+                    <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="btn-neon w-full text-center py-2.5 rounded-xl text-xs font-bold text-white">Satın Al</a>
                 </div>
             </div>
         </section>
 
-        <!-- 4. İNDİRME SAYFASI -->
+        <!-- 5. İNDİRME & SÜRÜM GEÇMİŞİ -->
         <section id="indir" class="glass rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div class="space-y-4">
                 <div class="text-xs font-mono text-purple-400">İNDİRME MERKEZİ</div>
-                <h2 class="text-2xl font-bold text-white">ZERODPI v2.6.1</h2>
-                <p class="text-xs text-zinc-400">Güncelleme Tarihi: <b class="text-zinc-200">27 Aralık 2026</b> • Tek Dosya (`ZeroDPI.exe`, ~73 MB)</p>
-                <div class="text-xs text-zinc-400 space-y-1">
+                <h2 class="text-2xl font-bold text-white">ZERODPI v2.6.2</h2>
+                <p class="text-xs text-zinc-400">Güncelleme: <b class="text-zinc-200">28 Aralık 2026</b> • Tek Dosya (`ZeroDPI.exe`)</p>
+                <div class="text-xs text-zinc-400 space-y-1.5">
                     <div><b class="text-white">Sistem Gereksinimleri:</b> Windows 10 / 11 (64-bit), Yönetici İzni</div>
-                    <div><b class="text-white">Kurulum:</b> İndir → Yönetici olarak çalıştır → VIP Anahtarını gir → Başlat</div>
+                    <div><b class="text-white">Kurulum:</b> İndir → Yönetici olarak çalıştır → `ZDP-` Anahtarını gir → Başlat</div>
                 </div>
                 <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe" class="btn-neon px-5 py-3 rounded-xl text-xs font-bold text-white transition">
-                        ZeroDPI.exe İndir (v2.6.1)
+                    <a href="https://github.com/raiwenreal/zerodpi/releases/download/v2.6.1/ZeroDPI.exe" class="btn-neon px-5 py-3 rounded-xl text-xs font-bold text-white">
+                        ZeroDPI.exe İndir
                     </a>
                     <a href="https://github.com/raiwenreal/zerodpi/releases" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-zinc-200 transition">
-                        Eski Sürümler (GitHub)
+                        Sürüm Geçmişi
                     </a>
                 </div>
             </div>
-            <div class="bg-black/50 border border-white/5 rounded-xl p-5 space-y-2 text-xs text-zinc-400">
-                <div class="font-bold text-white pb-1">Lisans &amp; Hesap İşlemleri</div>
-                <p>Aktif lisans durumunuzu, bitiş tarihinizi ve cihaz sıfırlama işlemlerinizi resmi Discord sunucumuzdaki <code class="text-purple-300">/user lisanslar</code> ve <code class="text-purple-300">🎫・support</code> üzerinden anında yönetebilirsiniz.</p>
+            <div class="bg-black/50 border border-white/5 rounded-xl p-5 space-y-2.5 text-xs text-zinc-400">
+                <div class="font-bold text-white">Sürüm Geçmişi</div>
+                <div>• <b class="text-purple-300">v2.6.2:</b> `ZDP-` lisans formatı ve sabit VDS doğrulama</div>
+                <div>• <b class="text-zinc-300">v2.6.1:</b> ZeroDPI marka yenilemesi ve GitHub Releases desteği</div>
+                <div>• <b class="text-zinc-300">v2.6.0:</b> Sessiz tray başlangıcı ve arayüz sadeleştirmesi</div>
             </div>
         </section>
 
-        <!-- 5. DESTEK & SSS -->
+        <!-- 6. DESTEK & SSS -->
         <section id="destek" class="space-y-6 max-w-3xl mx-auto">
             <div class="text-center space-y-2">
                 <h2 class="text-2xl font-bold text-white">Destek &amp; Sıkça Sorulan Sorular</h2>
-                <p class="text-xs text-zinc-400">Hata bildirimi veya destek talebi için <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="text-purple-400 underline">Discord sunucumuza</a> katılın.</p>
+                <p class="text-xs text-zinc-400">Hata bildirmek veya lisans durumunuzu görüntülemek için <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="text-purple-400 underline">Discord sunucumuzdan</a> ticket açın.</p>
             </div>
             <details class="glass rounded-xl p-4 cursor-pointer">
                 <summary class="text-xs font-bold text-white">Oyunlarda pingimi yükseltir mi?</summary>
-                <p class="text-xs text-zinc-400 mt-2">Hayır. VPN gibi trafiği uzak sunuculara yönlendirmez; sadece engelli bağlantılarda paket başlığını böler.</p>
+                <p class="text-xs text-zinc-400 mt-2">Hayır. VPN gibi trafiği uzak sunuculara yönlendirmez; yalnızca engelli bağlantılarda paket başlığını böler.</p>
             </details>
             <details class="glass rounded-xl p-4 cursor-pointer">
-                <summary class="text-xs font-bold text-white">24 saatlik ücretsiz denemeyi nasıl başlatırım?</summary>
-                <p class="text-xs text-zinc-400 mt-2">Discord sunucumuzdaki `🧪・trial-store` kanalında bulunan **24 Saat Deneme Başlat** butonuna tıklamanız yeterlidir.</p>
+                <summary class="text-xs font-bold text-white">Lisans durumumu ve bitiş tarihimi nasıl görürüm?</summary>
+                <p class="text-xs text-zinc-400 mt-2">Uygulamanın alt kısmındaki lisans çubuğundan veya Discord sunucumuzdaki `🎫・support` üzerinden kontrol edebilirsiniz.</p>
             </details>
-        </section>
-
-        <!-- 6. HAKKIMIZDA -->
-        <section id="hakkimizda" class="glass rounded-2xl p-6 sm:p-8 space-y-3 text-center max-w-3xl mx-auto">
-            <h2 class="text-xl font-bold text-white">ZERODPI Hakkında</h2>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-                ZERODPI, Windows kullanıcılarının ek VPN gecikmesi yaşamadan hızlı ve stabil internet erişimi elde etmesi amacıyla geliştirilen bağımsız bir ağ optimizasyon projesidir.
-            </p>
         </section>
     </main>
 
@@ -296,13 +309,36 @@
                 <span class="text-zinc-300 font-bold">ZERODPI</span> © 2026
             </div>
             <div class="flex flex-wrap items-center gap-5">
-                <a href="#" class="hover:text-white">Ana Sayfa</a>
-                <a href="#indir" class="hover:text-white">İndirme</a>
-                <a href="#fiyatlandirma" class="hover:text-white">Fiyatlandırma</a>
-                <a href="#destek" class="hover:text-white">Destek</a>
+                <button onclick="openModal('privacy')" class="hover:text-white">Gizlilik Politikası</button>
+                <button onclick="openModal('terms')" class="hover:text-white">Kullanım Koşulları</button>
+                <button onclick="openModal('refund')" class="hover:text-white">İade Koşulları</button>
                 <a href="https://discord.gg/Ssak8E7YQ6" target="_blank" rel="noopener" class="hover:text-purple-400">Discord</a>
             </div>
         </div>
     </footer>
+
+    <!-- Legal Modal -->
+    <div id="legalModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass max-w-lg w-full rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 id="modalTitle" class="text-sm font-bold text-white"></h3>
+                <button onclick="document.getElementById('legalModal').classList.add('hidden')" class="text-zinc-400 hover:text-white">✕</button>
+            </div>
+            <p id="modalBody" class="text-xs text-zinc-300 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <script>
+        const LEGAL = {
+            privacy: { title: "Gizlilik Politikası", body: "ZERODPI yalnızca lisans doğrulama ve cihaz kilidi (HWID) amacıyla donanım kimliği ve lisans durumunu işler. Kişisel internet trafiğiniz veya tarama geçmişiniz sunucularımızda saklanmaz." },
+            terms:   { title: "Kullanım Koşulları", body: "Her lisans anahtarı tek kullanıcıya özeldir ve cihaz HWID'sine kilitlenir. Anahtar paylaşımı, tersine mühendislik veya yetkisiz dağıtım durumunda lisans iptal edilir." },
+            refund:  { title: "İade Koşulları", body: "Dijital lisans anahtarları aktive edildikten sonra iade edilmez. Aktivasyon öncesi teknik bir sorun yaşarsanız Discord destek ekibimizle iletişime geçebilirsiniz." }
+        };
+        function openModal(k) {
+            document.getElementById('modalTitle').innerText = LEGAL[k].title;
+            document.getElementById('modalBody').innerText = LEGAL[k].body;
+            document.getElementById('legalModal').classList.remove('hidden');
+        }
+    </script>
 </body>
 </html>
