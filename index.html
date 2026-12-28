@@ -43,10 +43,20 @@
             from { opacity: 0; transform: translateY(14px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .reveal { animation: fadeUp 0.6s ease forwards; }
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .hero-3d {
+            transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+            transition: transform 0.45s ease, box-shadow 0.45s ease;
+        }
+        .hero-3d:hover {
+            transform: perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(-4px);
+            box-shadow: 0 30px 70px rgba(147, 51, 234, 0.28);
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500/30">
+<body class="min-h-screen flex flex-col justify-between selection:bg-purple-500/30 relative overflow-x-hidden">
+    <canvas id="bgParticles" class="pointer-events-none fixed inset-0 z-0 opacity-45"></canvas>
     <!-- Navbar -->
     <header class="sticky top-3 z-50 px-4">
         <div class="max-w-6xl mx-auto h-16 px-5 rounded-2xl bg-[#09080f]/85 border border-purple-500/20 backdrop-blur-xl flex items-center justify-between shadow-2xl">
@@ -122,9 +132,9 @@
                 </p>
             </div>
 
-            <!-- Real App Screenshot -->
+            <!-- Real App Showcase (3D Depth) -->
             <div class="lg:col-span-6">
-                <div class="glass rounded-2xl p-3 border-purple-500/30">
+                <div class="glass hero-3d rounded-2xl p-3 border-purple-500/35">
                     <img src="assets/app-preview.jpg" alt="ZERODPI Gerçek Uygulama Arayüzü" class="w-full rounded-xl border border-white/10 object-cover">
                     <div class="flex items-center justify-between px-2 pt-2.5 text-[11px] text-zinc-400">
                         <span>ZeroDPI Control Center — Gerçek Masaüstü Arayüzü</span>
@@ -399,6 +409,33 @@
             document.getElementById('modalBody').innerText = LEGAL[k].body;
             document.getElementById('legalModal').classList.remove('hidden');
         }
+
+        // Scroll Reveal
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('section').forEach(s => { s.classList.add('reveal'); io.observe(s); });
+        document.querySelector('section')?.classList.add('visible');
+
+        // Lightweight Ambient Purple Particles
+        const cv = document.getElementById('bgParticles');
+        const ctx = cv.getContext('2d');
+        const resize = () => { cv.width = innerWidth; cv.height = innerHeight; };
+        resize(); addEventListener('resize', resize);
+        const pts = Array.from({ length: 20 }, () => ({
+            x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+            r: Math.random() * 1.8 + 0.6, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25
+        }));
+        (function tick() {
+            ctx.clearRect(0, 0, cv.width, cv.height);
+            ctx.fillStyle = 'rgba(168, 85, 247, 0.55)';
+            for (const p of pts) {
+                p.x = (p.x + p.vx + cv.width) % cv.width;
+                p.y = (p.y + p.vy + cv.height) % cv.height;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            }
+            requestAnimationFrame(tick);
+        })();
     </script>
 </body>
 </html>
